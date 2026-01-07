@@ -4,8 +4,10 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
+  // Use root path for Vercel, /profile2026/ for GitHub Pages
+  const base = process.env.VERCEL ? '/' : '/profile2026/';
   return {
-    base: '/profile2026/',
+    base,
     server: {
       port: 3000,
       host: '0.0.0.0',
